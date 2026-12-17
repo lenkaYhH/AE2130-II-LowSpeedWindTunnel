@@ -3,7 +3,7 @@ import pandas as pd
 def num(x):
     return float(str(x).replace(",", "."))
 
-df = pd.read_excel("wake.xlsx", sheet_name="Wake velocities", usecols="A:AZ")
+df = pd.read_excel("wake.xlsx", sheet_name="Wake velocities")
 D = 0
 U_inf = float(22)
 i = 2
@@ -20,4 +20,6 @@ while i < 45:
     i += 1
 Drag = pd.DataFrame(Drag_data)
 Drag = Drag.T
+df = pd.concat([df, Drag[1].rename("Drag")], axis=1)
+df.to_excel("wake.xlsx", sheet_name="Wake velocities", index=False)
 print(Drag)
