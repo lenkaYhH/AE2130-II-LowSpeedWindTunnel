@@ -3,7 +3,7 @@ import pandas as pd
 def num(x):
     return float(str(x).replace(",", "."))
 
-df = pd.read_excel("output_data.xlsx", sheet_name="Wake velocities", usecols="A:AZ")
+df = pd.read_excel("wake.xlsx", sheet_name="Wake velocities", usecols="A:AZ")
 D = 0
 U_inf = float(22)
 i = 2
