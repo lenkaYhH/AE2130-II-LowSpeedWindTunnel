@@ -1,0 +1,23 @@
+import pandas as pd
+
+def num(x):
+    return float(str(x).replace(",", "."))
+
+df = pd.read_excel("output_data.xlsx", sheet_name="Wake velocities", usecols="A:AZ")
+D = 0
+U_inf = float(22)
+i = 2
+Drag_data = [[],[]]
+while i < 45:
+    D = 0
+    j = 2
+    while j < 49:
+        dD = (U_inf - num(df.iloc[i, j])) * num(df.iloc[i, j])
+        D += float(dD)
+        j += 1
+    Drag_data[0].append(num(df.iloc[i, 0]))
+    Drag_data[1].append(float(1.225225 * D + num(df.iloc[i, 51])))
+    i += 1
+Drag = pd.DataFrame(Drag_data)
+Drag = Drag.T
+print(Drag)
