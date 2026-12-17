@@ -11,8 +11,10 @@ Drag_data = [[],[]]
 while i < 45:
     D = 0
     j = 2
-    while j < 49:
-        dD = (U_inf - num(df.iloc[i, j])) * num(df.iloc[i, j])
+    while j < 48:
+        dM = (((U_inf - num(df.iloc[i, j])) * num(df.iloc[i, j])) + ((U_inf - num(df.iloc[i, j + 1])) * num(df.iloc[i, j + 1])))/2
+        dy = num(df.iloc[j, 50]) - num(df.iloc[j-1, 50])
+        dD = dM * dy
         D += float(dD)
         j += 1
     Drag_data[0].append(num(df.iloc[i, 0]))
@@ -20,6 +22,7 @@ while i < 45:
     i += 1
 Drag = pd.DataFrame(Drag_data)
 Drag = Drag.T
+Drag.index = Drag.index + 2
 df = pd.concat([df, Drag[1].rename("Drag")], axis=1)
 df.to_excel("wake.xlsx", sheet_name="Wake velocities", index=False)
 print(Drag)
