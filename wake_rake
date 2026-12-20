@@ -5,20 +5,21 @@ def num(x):
 
 df = pd.read_excel("wake.xlsx", sheet_name="Wake velocities")
 D = 0
-U_inf = float(22)
+U_inf = 22.0
 i = 2
 Drag_data = [[],[]]
 while i < 45:
-    D = 0
+    D = 0.0
     j = 2
     while j < 48:
-        dM = (((U_inf - num(df.iloc[i, j])) * num(df.iloc[i, j])) + ((U_inf - num(df.iloc[i, j + 1])) * num(df.iloc[i, j + 1])))/2
+        dM = (((U_inf - num(df.iloc[i, j])) * num(df.iloc[i, j])) + ((U_inf - num(df.iloc[i, j + 1])) * num(df.iloc[i, j + 1])))/2 
         dy = num(df.iloc[j, 50]) - num(df.iloc[j-1, 50])
-        dD = dM * dy
+        dD = 1.255255 * dM * dy
         D += float(dD)
         j += 1
+    D += 0.9 * num(df.iloc[i, 51])
     Drag_data[0].append(num(df.iloc[i, 0]))
-    Drag_data[1].append(float(1.225225 * D + num(df.iloc[i, 51])))
+    Drag_data[1].append(float(D))
     i += 1
 Drag = pd.DataFrame(Drag_data)
 Drag = Drag.T
